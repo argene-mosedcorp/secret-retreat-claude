@@ -1,7 +1,7 @@
 export const getPropertyListing = () => {
   // console.log("getPropertyListing ------------ ");
   const requireContext = require.context(
-    "@/api/static-data", // base directory
+    "@/data/static-data", // base directory
     true, // include subdirectories
     /\/index\.js$/ // match only index.js files
   );

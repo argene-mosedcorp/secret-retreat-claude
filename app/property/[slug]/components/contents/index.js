@@ -76,7 +76,7 @@ import {
 // import { data } from "@/api/static-data/the-bale/index.js";
 // import { data } from "@/api/static-data/the-samata/index.js";
 // import { data } from "@/api/static-data/suiboku/index.js";
-import { data } from "@/api/static-data/samujana/index.js";
+import { data } from "@/data/static-data/samujana/index.js";
 
 const Contents = () => {
   const [mounted, setMounted] = useState(false);
