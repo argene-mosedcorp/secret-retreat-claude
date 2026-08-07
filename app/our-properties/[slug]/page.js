@@ -5,6 +5,8 @@ import {
 
 import Contents from "./components/contents";
 
+export const runtime = "edge";
+
 export default function OurPropertiesById({ params }) {
  
   return (
