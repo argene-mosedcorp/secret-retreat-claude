@@ -294,3 +294,27 @@ text-transform: uppercase;
 
 margin-bottom: 30px;
 `;
+
+
+export const CustomPagination = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+`;
+
+export const PaginationDot = styled.button`
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #999;
+  cursor: pointer;
+
+  &.active {
+    width: 9px;
+    height: 9px;
+    background: #d4145a;
+  }
+`;

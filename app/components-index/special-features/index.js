@@ -11,7 +11,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 
 import secret_retreat_logo from "./images/secret_retreat_logo.png";
 
@@ -35,9 +35,37 @@ import {
   FeatureName,
   FeatureCTA,
   NavContainer,
+  CustomPagination,
+  PaginationDot,
 } from "./styles";
 
 const features = [
+  {
+    name: "Vacation Spots in Europe",
+    image: europe,
+    url: "/uk-properties",
+  },
+  {
+    name: "24/7 Concierge Service",
+    image: concierge_services,
+    url: "/24-7-concierge-service",
+  },
+  {
+    name: "Special Event Venues",
+    image: special_event_venues,
+    url: "",
+  },
+  {
+    name: "Beach Houses",
+    image: beach_houses,
+    url: "",
+  },
+  {
+    name: "Vacation Spots in Asia",
+    image: asia,
+    url: "",
+  },
+
   {
     name: "Vacation Spots in Europe",
     image: europe,
@@ -111,8 +139,9 @@ const swiperContents = () => {
 
 const SpecialFeatures = () => {
   const [mounted, setMounted] = useState(false);
-  const nextRef = useRef(null);
-  const prevRef = useRef(null);
+  const [activeDot, setActiveDot] = useState(0);
+  // const nextRef = useRef(null);
+  // const prevRef = useRef(null);
   const swiperRef = useRef(null);
 
   useEffect(() => {
@@ -144,11 +173,22 @@ const SpecialFeatures = () => {
               centeredSlides={true}
               spaceBetween={20}
               loop={true}
-              pagination={{
-                clickable: true,
+              // pagination={{
+              //   clickable: true,
+              // }}
+
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onRealIndexChange={(swiper) => {
+                setActiveDot(swiper.realIndex % 5);
+              }}
+              autoplay={{
+                delay: 3000,
+                disableOnInteraction: false,
               }}
               navigation={{ prevEl: ".arrow-left", nextEl: ".arrow-right" }}
-              modules={[Autoplay, Navigation, Pagination]}
+              modules={[Autoplay, Navigation]}
               className="swiper" // Remove the leading dot
               breakpoints={{
                 // Specify breakpoints for responsive behavior
@@ -166,6 +206,19 @@ const SpecialFeatures = () => {
                     alt="arrow-left"
                   />
                 </div>
+
+                <CustomPagination>
+                  {[0, 1, 2, 3, 4].map((index) => (
+                    <PaginationDot
+                      key={index}
+                      className={activeDot === index ? "active" : ""}
+                      onClick={() => {
+                        swiperRef.current?.slideToLoop(index);
+                      }}
+                      aria-label={`Go to slide ${index + 1}`}
+                    />
+                  ))}
+                </CustomPagination>
                 <div className="arrow-right arrow">
                   <Image
                     src={right_arrow}
