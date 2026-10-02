@@ -183,10 +183,10 @@ const SpecialFeatures = () => {
               onRealIndexChange={(swiper) => {
                 setActiveDot(swiper.realIndex % 5);
               }}
-              autoplay={{
-                delay: 3000,
-                disableOnInteraction: false,
-              }}
+              // autoplay={{
+              //   delay: 3000,
+              //   disableOnInteraction: false,
+              // }}
               navigation={{ prevEl: ".arrow-left", nextEl: ".arrow-right" }}
               modules={[Autoplay, Navigation]}
               className="swiper" // Remove the leading dot
