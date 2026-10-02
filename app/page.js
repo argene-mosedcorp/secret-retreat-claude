@@ -10,8 +10,8 @@ export default function Home() {
     <div>
       
       {/* <Team /> */}
-      <SpecialFeatures />
       <Banner />
+      <SpecialFeatures />
       <Accomodations />
     </div>
   );
