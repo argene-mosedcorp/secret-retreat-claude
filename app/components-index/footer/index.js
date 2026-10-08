@@ -1,161 +1,218 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import sr_logo from "./images/secret_retreat.png"
-import map_icon from "./images/map_icon.svg"
-import email_icon from "./images/email_icon.svg"
+import sr_logo from "./images/secret_retreat.png";
+import map_icon from "./images/map_icon.svg";
+import email_icon from "./images/email_icon.svg";
 
+import { getPropertyListing } from "@/shared-components/helpers";
 
 import {
-    ComponentContainer,
-    ContentContainer,
-    Logo,
-    Description,
-    CTA,
-    CountrySection,
-    CountrySectionLabel,
-    CountryList,
-    CountryContainer,
-    CountryName,
-    PropertyName,
-    MapEmailSection,
-    Map,
-    Email,
-    CopyrightPrivacySection,
-    Copyright,
-    CopyrightYear,
-    Privacy
+  ComponentContainer,
+  ContentContainer,
+  Logo,
+  Description,
+  CTA,
+  CountrySection,
+  CountrySectionLabel,
+  CountryList,
+  CountryContainer,
+  CountryName,
+  PropertyName,
+  MapEmailSection,
+  Map,
+  Email,
+  CopyrightPrivacySection,
+  Copyright,
+  CopyrightYear,
+  Privacy,
 } from "./styles";
 
-
-const propertyListings = [
-    {
-        country: "United Kingdom",
-        properties: ["The Bunker", "The Beach House", "Ultimate Gwithian Beach House"]
-    },
-    {
-        country: "Spain",
-        properties: ["Casa Azalea"]
-    },
-    {
-        country: "ITALY",
-        properties: ["Villa Carmina"]
-    },
-    {
-        country: "THAILAND",
-        properties: ["Samujana Villa 12", "Samujana Villa 16", "Samujana Villa 19"]
-    },
-    {
-        country: "cambodia",
-        properties: ["The Bale"]
-    },
-    {
-        country: "indonesia",
-        properties: ["The Samata"]
-    },
-    {
-        country: "JAPAN",
-        properties: ["Suiboku Loft 1", "Suiboku Loft 3"]
-    },
-    {
-        country: "HONG KONG",
-        properties: ["House 1967"]
-    },
-]
-
 const Footer = () => {
-    const d = new Date();
-    const year = d.getFullYear();
-    const [mounted, setMounted] = useState(false);
+  const year = new Date().getFullYear();
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+  const [mounted, setMounted] = useState(false);
+  const [propertiesData, setPropertiesData] = useState([]);
 
-    return (
-        mounted && (
-            <ComponentContainer id="footer">
+  useEffect(() => {
+    setMounted(true);
 
-                <ContentContainer>
-                    <Logo>
-                        <Image
-                            src={sr_logo}
-                            width={300}
-                            height={75}
-                            alt="secret-retreat-logo-footer"
-                        />
-                    </Logo>
-                    <Description>
-                        Secret Retreat specialises in luxury holiday rentals, providing unique accommodation across the globe, underpinned by our outstanding customer service.
-                    </Description>
-                    <CTA>
-                        <div className="cta_text_container">
-                            <span className="highlight">Contact us</span> now and let’s talk about your dream getaway.
-                        </div>
-                    </CTA>
-                    <CountrySection>
-                        <CountrySectionLabel>Discover your Perfect Getaway</CountrySectionLabel>
-                        <CountryList>
+    const data = getPropertyListing();
 
-                            {propertyListings?.map((propertyListing, index) => (
-                                <CountryContainer key={index}>
-                                    <CountryName>
-                                        {propertyListing.country}
-                                    </CountryName>
-                                    {propertyListing.properties?.map((property, index) => (<PropertyName key={index}>{property}</PropertyName>))}
-                                </CountryContainer>
-                            ))}
+    setPropertiesData(data);
 
-                        </CountryList>
-                    </CountrySection>
-                    <MapEmailSection>
-                        <Map>
-                            <Image
-                                src={map_icon}
-                                width={18.87}
-                                height={23.05}
-                                alt="secret-retreat-logo-footer"
-                            />
-                            1D, 38 Peel Street, Central, Hong Kong</Map>
-                        <Email>
-                            <Image
-                                className="email_icon"
-                                src={email_icon}
-                                width={18.87}
-                                height={23.05}
-                                alt="secret-retreat-logo-footer"
-                            />
-                            stay@secretretreat.com</Email>
-                    </MapEmailSection>
+    console.log("getPropertyListing() -- ", data);
+  }, []);
 
-                    <CopyrightPrivacySection>
+  /**
+   * Desired country order
+   */
+  const countryOrder = [
+    "United Kingdom",
+    "Spain",
+    "Italy",
+    "Thailand",
+    "Cambodia",
+    "Indonesia",
+    "Japan",
+    "Hong Kong",
+  ];
 
-                        <Copyright>
-                            {/* <CopyrightYear>
-                                ©{year}
-                            </CopyrightYear> */}
+  /**
+   * Temporary country corrections.
+   *
+   * These can eventually be fixed directly
+   * inside getPropertyListing().
+   */
+  const propertyCountryOverrides = {
+    "Casa Azalea": "Spain",
+    "Villa Carmina": "Italy",
+  };
 
-                            <div>
-                                <span className="highlight"> ©{year}</span>  SecretRetreat.com
-                            </div>
-                        </Copyright>
+  /**
+   * Group properties by country
+   * and arrange countries in the desired order.
+   */
+  const propertyListings = countryOrder
+    .map((country) => {
+      const properties = propertiesData
+        .filter((property) => {
+          const actualCountry =
+            propertyCountryOverrides[property.name] || property.country;
 
-                        <Privacy>
-                            <Link href="/privacy-policy">
-                            Privacy Policy
-                            </Link>
-                        </Privacy>
+          return (
+            actualCountry?.toLowerCase() === country.toLowerCase()
+          );
+        })
+        .map((property) => ({
+          name: property.name,
+          slug: property.slug,
+        }));
 
-                    </CopyrightPrivacySection>
+      return {
+        country,
+        properties,
+      };
+    })
+    .filter((country) => country.properties.length > 0);
 
-                </ContentContainer>
+  console.log("propertyListings -- ", propertyListings);
 
-            </ComponentContainer>
-        )
-    );
+  if (!mounted) {
+    return null;
+  }
+
+  return (
+    <ComponentContainer id="footer">
+      <ContentContainer>
+
+        {/* Logo */}
+        <Logo>
+          <Image
+            src={sr_logo}
+            width={300}
+            height={75}
+            alt="Secret Retreat logo"
+          />
+        </Logo>
+
+        {/* Description */}
+        <Description>
+          Secret Retreat specialises in luxury holiday rentals, providing
+          unique accommodation across the globe, underpinned by our
+          outstanding customer service.
+        </Description>
+
+        {/* CTA */}
+        <CTA>
+          <div className="cta_text_container">
+            <span className="highlight">Contact us</span> now and let’s talk
+            about your dream getaway.
+          </div>
+        </CTA>
+
+        {/* Countries / Properties */}
+        <CountrySection>
+          <CountrySectionLabel>
+            Discover your Perfect Getaway
+          </CountrySectionLabel>
+
+          <CountryList>
+            {propertyListings.map((propertyListing) => (
+              <CountryContainer key={propertyListing.country}>
+
+                <CountryName>
+                  {propertyListing.country}
+                </CountryName>
+
+                {propertyListing.properties.map((property) => (
+                  <PropertyName key={property.slug}>
+                    <Link href={`/our-properties/${property.slug}`}>
+                      {property.name}
+                    </Link>
+                  </PropertyName>
+                ))}
+
+              </CountryContainer>
+            ))}
+          </CountryList>
+        </CountrySection>
+
+        {/* Address / Email */}
+        <MapEmailSection>
+
+          <Map>
+            <Image
+              src={map_icon}
+              width={18.87}
+              height={23.05}
+              alt="Location"
+            />
+
+            1D, 38 Peel Street, Central, Hong Kong
+          </Map>
+
+          <Email>
+            <Image
+              className="email_icon"
+              src={email_icon}
+              width={18.87}
+              height={23.05}
+              alt="Email"
+            />
+
+            stay@secretretreat.com
+          </Email>
+
+        </MapEmailSection>
+
+        {/* Copyright / Privacy */}
+        <CopyrightPrivacySection>
+
+          <Copyright>
+            <CopyrightYear>
+              ©{year}
+            </CopyrightYear>
+
+            <div>
+              SecretRetreat.com
+            </div>
+          </Copyright>
+
+          <Privacy>
+            <Link href="/privacy-policy">
+              Privacy Policy
+            </Link>
+          </Privacy>
+
+        </CopyrightPrivacySection>
+
+      </ContentContainer>
+    </ComponentContainer>
+  );
 };
 
 export default Footer;
