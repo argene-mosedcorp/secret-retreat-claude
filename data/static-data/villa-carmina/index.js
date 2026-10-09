@@ -13,6 +13,8 @@ import accessibility_icon from "../images/accessibility_icon.png";
 import lodging_icon from "../images/lodging_icon.png";
 import image_map_detail from "../images/image_map_detail.png";
 
+import { accomodationCategories } from "@/data/static-data/accomodation-categories";
+
 export const data = {
   name: "Villa Carmina",
   slug: "villa-carmina",
@@ -159,4 +161,8 @@ This house has a full kitchen with breakfast table and contains fridge-freezer (
     />
   ),
   for_invite_only: false,
+  accomodation_section: {
+    category: accomodationCategories[0].id,
+    badges: [{ name: "By Personal Invitation Only", color: "bright_red" }],
+  },
 };

@@ -110,7 +110,6 @@ const Contents = () => {
         return 0; // No sorting change
       });
 
-    console.log("sortFilterProperties -- ", sortFilterProperties);
     setProperties(sortFilterProperties)
   }
 

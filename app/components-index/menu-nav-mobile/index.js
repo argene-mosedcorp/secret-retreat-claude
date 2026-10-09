@@ -137,7 +137,7 @@ const MenuNavMobile = ({ menuNavigationData, open, onClose }) => {
   const [subMenuData, setSubMenuData] = useState(null);
 
   const handleLinkClick = (path) => {
-    console.log("path: ", path)
+
     if (path) {
       router.push(path);
     }

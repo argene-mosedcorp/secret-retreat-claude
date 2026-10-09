@@ -1,4 +1,3 @@
-
 //
 import image_1 from "./images/image_1.png";
 import image_2 from "./images/image_2.png";
@@ -12,6 +11,8 @@ import accessibility_icon from "../images/accessibility_icon.png";
 import lodging_icon from "../images/lodging_icon.png";
 import image_map_detail from "../images/image_map_detail.png";
 
+import { accomodationCategories } from "@/data/static-data/accomodation-categories";
+
 export const data = {
   name: "The Bunker",
   slug: "the-bunker",
@@ -21,7 +22,7 @@ export const data = {
   country: "United Kingdom",
   price_per_night: 1050,
   price_per_week: 7050,
-    capacity_min: 10,
+  capacity_min: 10,
   capacity_max: 12,
   booking_guidelines: [
     {
@@ -108,34 +109,34 @@ export const data = {
         image: lodging_icon,
       },
     ],
-    tabs:{
-      label:"Main Features",
-      tab_items:[
+    tabs: {
+      label: "Main Features",
+      tab_items: [
         {
-          tab_name:"Main House Bedrooms",
-          tab_content:"Main House Bedrooms"
+          tab_name: "Main House Bedrooms",
+          tab_content: "Main House Bedrooms",
         },
         {
-          tab_name:"Main House Kitchen / Dining Area",
-          tab_content:"Main House Kitchen / Dining Area"
+          tab_name: "Main House Kitchen / Dining Area",
+          tab_content: "Main House Kitchen / Dining Area",
         },
         {
-          tab_name:"Main House Living Room Area",
-          tab_content:"Main House Living Room Area"
+          tab_name: "Main House Living Room Area",
+          tab_content: "Main House Living Room Area",
         },
         {
-          tab_name:"Cottage Bedrooms",
-          tab_content:"Cottage Bedrooms"
+          tab_name: "Cottage Bedrooms",
+          tab_content: "Cottage Bedrooms",
         },
         {
-          tab_name:"Cottage Kitchen/ Dining/Living Area",
-          tab_content:"Cottage Kitchen/ Dining/Living Area"
+          tab_name: "Cottage Kitchen/ Dining/Living Area",
+          tab_content: "Cottage Kitchen/ Dining/Living Area",
         },
-         {
-          tab_name:"Outdoor Area",
-          tab_content:"Outdoor Area"
-        }
-      ]
+        {
+          tab_name: "Outdoor Area",
+          tab_content: "Outdoor Area",
+        },
+      ],
     },
     sub_section_list: [
       {
@@ -189,4 +190,11 @@ export const data = {
     />
   ),
   for_invite_only: false,
+  accomodation_section: {
+    category: accomodationCategories[0].id,
+    badges: [
+      { name: "From £10,000 per night", color: "dark_gray" },
+      { name: "50 pax", color: "dark_gray" },
+    ],
+  },
 };

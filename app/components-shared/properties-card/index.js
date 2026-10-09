@@ -23,6 +23,8 @@ import right_arrow from "./images/right_arrow.png";
 import left_arrow from "./images/left_arrow.png";
 import map_pin from "./images/map_pin.png";
 
+import { color } from "@/app/variables";
+
 const PropertiesCard = ({ property }) => {
   const [mounted, setMounted] = useState(false);
 
@@ -35,7 +37,7 @@ const PropertiesCard = ({ property }) => {
       <SwiperSlide className=".swiper-slide" key={index}>
         <Image
           className="property_images"
-          src={image}
+          src={image.image.src}
           alt="property_images"
           width={387}
           height={250}
@@ -47,7 +49,7 @@ const PropertiesCard = ({ property }) => {
 
   return (
     mounted && (
-      <Card color_card={property.color_card}>
+      <Card color_card={color.white}>
         <CardImage>
           <Swiper
             id="property_image_slider"
@@ -87,17 +89,18 @@ const PropertiesCard = ({ property }) => {
         <CardPropertyInfo>
           <CardPropertyLocation>
             <Image src={map_pin} width={16} height={16} alt={"map_pin"} />
-            {property.location}
+            {property.location}, {property.country}
           </CardPropertyLocation>
           <CardPropertyName>{property.name}</CardPropertyName>
           <CardPropertyDesc>{property.description}</CardPropertyDesc>
 
           <CardBadgeContainer>
-            {property.badges.map((badge, index) => (
+
+            {property.accomodation_section.badges.map((badge, index) => (
               <CardBadge
                 key={index}
                 color={badge.color}
-                color_badge={property.color_badge}
+                color_badge={color.beige}
               >
                 {badge.name}
               </CardBadge>

@@ -12,6 +12,8 @@ import accessibility_icon from "../images/accessibility_icon.png";
 import lodging_icon from "../images/lodging_icon.png";
 import image_map_detail from "../images/image_map_detail.png";
 
+import { accomodationCategories } from "@/data/static-data/accomodation-categories";
+
 export const data = {
   name: "Ultimate Gwithian Beach House",
   slug: "ultimate-gwithian-beach-house",
@@ -150,4 +152,11 @@ The grounds extend to mean high water giving the house very rare sea frontage. I
   area: null,
   map: null,
   for_invite_only: false,
+  accomodation_section: {
+    category: accomodationCategories[0].id,
+    badges: [
+      { name: "From £1,000 per night", color: "dark_gray" },
+      { name: "10-16 pax", color: "dark_gray" },
+    ],
+  },
 };

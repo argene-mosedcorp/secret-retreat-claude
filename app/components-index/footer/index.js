@@ -44,7 +44,6 @@ const Footer = () => {
 
     setPropertiesData(data);
 
-    console.log("getPropertyListing() -- ", data);
   }, []);
 
   /**
@@ -99,7 +98,7 @@ const Footer = () => {
     })
     .filter((country) => country.properties.length > 0);
 
-  console.log("propertyListings -- ", propertyListings);
+
 
   if (!mounted) {
     return null;

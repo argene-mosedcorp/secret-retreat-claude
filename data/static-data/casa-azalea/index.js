@@ -12,6 +12,8 @@ import accessibility_icon from "../images/accessibility_icon.png";
 import lodging_icon from "../images/lodging_icon.png";
 import image_map_detail from "../images/image_map_detail.png";
 
+import { accomodationCategories } from "@/data/static-data/accomodation-categories";
+
 export const data = {
   name: "Casa Azalea",
   slug: "casa-azalea",
@@ -161,4 +163,11 @@ It all started in 1962 when Filipino Fredy Melian received a free ticket to Spai
     />
   ),
   for_invite_only: false,
+  accomodation_section: {
+    category: accomodationCategories[0].id,
+    badges: [
+      { name: "From £1,100 per night", color: "dark_gray" },
+      { name: "16-20 pax", color: "dark_gray" },
+    ],
+  },
 };

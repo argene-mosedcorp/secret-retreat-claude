@@ -11,6 +11,8 @@ import parking_space_icon from "../images/parking_space_icon.png";
 import accessibility_icon from "../images/accessibility_icon.png";
 import lodging_icon from "../images/lodging_icon.png";
 
+import { accomodationCategories } from "@/data/static-data/accomodation-categories";
+
 export const data = {
   name: "Samujana",
   slug: "samujana",
@@ -136,4 +138,8 @@ BY AIR: Koh Samui is easily accessed by direct daily flights from Bangkok, Phuke
     />
   ),
   for_invite_only: false,
+  accomodation_section: {
+    category: accomodationCategories[1].id,
+    badges: [{ name: "By Personal Invitation Only", color: "bright_red" }],
+  },
 };

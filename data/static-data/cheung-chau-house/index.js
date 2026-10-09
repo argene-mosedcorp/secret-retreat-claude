@@ -1,4 +1,3 @@
-
 //
 import image_1 from "./images/image_1.png";
 import image_2 from "./images/image_2.png";
@@ -13,6 +12,8 @@ import accessibility_icon from "../images/accessibility_icon.png";
 import lodging_icon from "../images/lodging_icon.png";
 import image_map_detail from "../images/image_map_detail.png";
 
+import { accomodationCategories } from "@/data/static-data/accomodation-categories";
+
 export const data = {
   name: "Cheung Chau House 1967",
   slug: "cheung-chau-house-1967",
@@ -22,10 +23,10 @@ export const data = {
   country: "Hong Kong",
   price_per_night: 1010,
   price_per_week: 7010,
-    capacity_min: 10,
+  capacity_min: 10,
   capacity_max: null,
   booking_guidelines: [
-     {
+    {
       field_name: "Check In: ",
       value: "3:00PM Onward",
     },
@@ -73,7 +74,7 @@ The living room has a large comfortable L-shaped sofa and additional armchairs. 
         description: `The 17 seat iMAX theatre is tucked away at the end of the Bunker. It's plush interior has deep reclined seats with space to lie back in ultimate comfort while watching your favourite film or the latest release. It has state of the art projection system housed in a hidden room behind.`,
         image: image_map_detail,
       },
-       {
+      {
         name: "Ourdoor Areas",
         description: `The 17 seat iMAX theatre is tucked away at the end of the Bunker. It's plush interior has deep reclined seats with space to lie back in ultimate comfort while watching your favourite film or the latest release. It has state of the art projection system housed in a hidden room behind.`,
         image: image_map_detail,
@@ -93,32 +94,32 @@ The living room has a large comfortable L-shaped sofa and additional armchairs. 
         image: pet_friendly_icon,
       },
     ],
-    tabs:{
-      label:"Main Features",
-      tab_items:[
+    tabs: {
+      label: "Main Features",
+      tab_items: [
         {
-          tab_name:"Bedrooms",
-          tab_content:"Bedrooms"
+          tab_name: "Bedrooms",
+          tab_content: "Bedrooms",
         },
         {
-          tab_name:"Kitchen/Dining Area",
-          tab_content:"Kitchen/Dining Area"
+          tab_name: "Kitchen/Dining Area",
+          tab_content: "Kitchen/Dining Area",
         },
         {
-          tab_name:"Living/Lounge Room Area",
-          tab_content:"Living/Lounge Room Area"
+          tab_name: "Living/Lounge Room Area",
+          tab_content: "Living/Lounge Room Area",
         },
         {
-          tab_name:"Game Room",
-          tab_content:"Game Room"
+          tab_name: "Game Room",
+          tab_content: "Game Room",
         },
         {
-          tab_name:"Rooftop/Deck Lounge Area",
-          tab_content:"Rooftop/Deck Lounge Area"
+          tab_name: "Rooftop/Deck Lounge Area",
+          tab_content: "Rooftop/Deck Lounge Area",
         },
-      ]
+      ],
     },
-    sub_section_list: null
+    sub_section_list: null,
   },
   area: {
     image: null,
@@ -137,4 +138,8 @@ The living room has a large comfortable L-shaped sofa and additional armchairs. 
     />
   ),
   for_invite_only: false,
+  accomodation_section: {
+    category: accomodationCategories[1].id,
+    badges: [{ name: "By Personal Invitation Only", color: "bright_red" }],
+  },
 };

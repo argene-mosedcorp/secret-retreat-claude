@@ -12,6 +12,8 @@ import accessibility_icon from "../images/accessibility_icon.png";
 import lodging_icon from "../images/lodging_icon.png";
 import image_map_detail from "../images/image_map_detail.png";
 
+import { accomodationCategories } from "@/data/static-data/accomodation-categories";
+
 export const data = {
   name: "The Beach House",
   slug: "the-beach-house",
@@ -21,7 +23,7 @@ export const data = {
   country: "United Kingdom",
   price_per_night: null,
   price_per_week: null,
-    capacity_min: 10,
+  capacity_min: 10,
   capacity_max: 12,
   booking_guidelines: [
     {
@@ -185,4 +187,11 @@ The coastline is made up of wide beaches and dramatic granite cliffs, and it is 
     />
   ),
   for_invite_only: false,
+  accomodation_section: {
+    category: accomodationCategories[0].id,
+    badges: [
+      { name: "From £1,000 per night", color: "dark_gray" },
+      { name: "12-16 pax", color: "dark_gray" },
+    ],
+  },
 };
