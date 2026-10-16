@@ -19,7 +19,7 @@ export const CardImage = styled.div`
   width: 100%;
   height: 250px;
   background-color: lightgrey;
-  margin-bottom: 30px;
+  // margin-bottom: 30px;
 
   .swiper {
     cursor: pointer;
@@ -79,12 +79,16 @@ export const CardImage = styled.div`
 `;
 
 export const CardPropertyInfo = styled.div`
+  padding: 30px 40px 0;
   width: 100%;
-  max-width: 347px;
+  height: 100%;
+  // max-width: 347px;
+
+  cursor: pointer;
 
   @media (max-width: ${breakpoints.mobile_large}) {
     width: 100%;
-    max-width: 310px;
+    // max-width: 310px;
   }
 `;
 

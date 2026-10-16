@@ -35,6 +35,7 @@ const Banner = () => {
                         src={banner_background}
                         width={1920}
                         height={1080}
+                        alt="banner"
                     />
                     <DarkTransparentLayer />
                     <TextLayer>
