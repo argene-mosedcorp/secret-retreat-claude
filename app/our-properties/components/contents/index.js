@@ -166,7 +166,7 @@ const Contents = () => {
 
           {properties?.map((property, index) => (
             <Link
-              href={`our-properties/${property.slug}`}
+              href={`/our-properties/${property.slug}`}
               style={{
                 display: "flex",
                 justifyContent: "center",

@@ -169,9 +169,9 @@ const menuNavigationData = [
             }
         ]
     },
-    { name: "Our Properties", ordering: 2, url_link: "our-properties", icon: our_properties_icon },
-    { name: "About Us", ordering: 3, url_link: "about-us", icon: about_us_icon },
-    { name: "Contact Us", ordering: 4, url_link: "contact-us", icon: contact_us_icon },
+    { name: "Our Properties", ordering: 2, url_link: "/our-properties", icon: our_properties_icon },
+    { name: "About Us", ordering: 3, url_link: "/about-us", icon: about_us_icon },
+    { name: "Contact Us", ordering: 4, url_link: "/contact-us", icon: contact_us_icon },
 ]
 
 
