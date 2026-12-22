@@ -1,0 +1,20 @@
+# Cloudflare Pages response headers (copied verbatim into out/ by `next build`).
+# next.config.js headers() is ignored by static export, so headers live here.
+#
+# CSP is Report-Only until verified on a Pages preview deployment; then rename the
+# header to Content-Security-Policy. 'unsafe-inline' is required because static
+# pages cannot carry per-request nonces and Next.js inlines its RSC bootstrap scripts.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+# Content-hashed build assets (JS, CSS, fonts, imported images) never change.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep preview deployments out of search results.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

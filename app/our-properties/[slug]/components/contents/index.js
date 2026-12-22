@@ -108,12 +108,12 @@ const Contents = ({ params }) => {
     <Link
       className="breadcrumb_text"
       underline="hover"
-      key="2"
+      key="3"
       color="inherit"
-      href="/property"
+      href={`/our-properties/${params.slug}`}
       // onClick={handleClick}
     >
-      The Bunker
+      {property?.name}
     </Link>,
   ];
 
